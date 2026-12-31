@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>2027 믿음부 무지개 탐험대</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --yellow: #FFD93D;
+      --paper: #FFFFFF;
+      --line: #ECECEC;
+      --ink: #222222;
+      --sub: #666666;
+      --t1: #4D96FF; --t1-bg: #EEF5FF;
+      --t2: #F4C430; --t2-bg: #FFF9DB;
+      --t3: #FF6B6B; --t3-bg: #FFEFEF;
+      --t4: #6BCB77; --t4-bg: #EEFAF0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      background: var(--yellow);
+      padding: 14px 10px 84px;
+    }
+    .note {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      overflow: hidden;
+      padding: 0 16px 24px;
+      position: relative;
+    }
+    .rings {
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 6px 8px;
+    }
+    .ring {
+      width: 14px;
+      height: 22px;
+      background: #2C2C2C;
+      border-radius: 999px;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.25);
+    }
+    .hero {
+      text-align: center;
+      padding: 6px 4px 14px;
+    }
+    .hero .year {
+      font-family: 'Gaegu', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      color: #2E7D32;
+      margin: 0;
+    }
+    .hero h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: 40px;
+      line-height: 1.05;
+      margin: 4px 0 8px;
+    }
+    .hero h1 span:nth-child(1) { color: #FF6B6B; }
+    .hero h1 span:nth-child(2) { color: #F4B400; }
+    .hero h1 span:nth-child(3) { color: #4CAF50; }
+    .hero h1 span:nth-child(4) { color: #4D96FF; }
+    .badge-live {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .badge-live.on {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .card {
+      background: rgba(255,255,255,0.96);
+      border: 2px solid #F1F1F1;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-family: 'Gaegu', cursive;
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+    .team-row {
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1.5px solid rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
+    .team-row:last-child { margin-bottom: 0; }
+    .team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .members {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    .bar {
+      height: 10px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar > div {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+    label.field {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 4px;
+    }
+    select, input[type="text"], input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1.5px solid #DDD;
+      font-size: 14px;
+      background: #fff;
+    }
+    button.primary {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #222;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.ghost {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #DDD;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.ghost.active {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .photo-item {
+      background: #fff;
+      border: 1px solid #EAEAEA;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .photo-item img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .photo-meta {
+      padding: 6px 8px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .del-btn {
+      border: none;
+      background: #FEE2E2;
+      color: #B91C1C;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .mission-box {
+      border-left: 5px solid var(--yellow);
+      padding-left: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    nav.bottom {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 10px;
+      width: calc(100% - 20px);
+      max-width: 480px;
+      background: #fff;
+      border: 2px solid #222;
+      border-radius: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      z-index: 20;
+    }
+    nav.bottom button {
+      border: none;
+      background: transparent;
+      padding: 6px 2px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #666;
+      cursor: pointer;
+    }
+    nav.bottom button.active {
+      background: var(--yellow);
+      color: #111;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      background: #fff;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    .check-row input { width: 18px; height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <div class="rings">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <span class="ring"></span><span class="ring"></span>
+    </div>
+
+    <div class="hero">
+      <p class="year">2027 믿음부 동계수련회</p>
+      <h1><span>무</span><span>지</span><span>개</span> <span>탐험대</span></h1>
+      <span id="syncBadge" class="badge-live">로컬 모드 (Firebase 설정 전)</span>
+    </div>
+
+    <!-- 탭 1: 현황판 -->
+    <section id="tab-home" class="tab-view active">
+      <div class="card">
+        <h2>실시간 리더보드</h2>
+        <div id="leaderboard"></div>
+      </div>
+      <div class="card">
+        <h2>미션 2 완료 체크 (마음 나누기)</h2>
+        <p style="font-size:12px;color:#666;margin:0 0 6px;">팀별 주제 교제 후 카톡방 인증샷을 올렸다면 체크해 주세요!</p>
+        <div id="mission2Checks"></div>
+      </div>
+    </section>
+
+    <!-- 탭 2: 조 편성 -->
+    <section id="tab-teams" class="tab-view">
+      <div class="card">
+        <h2>무지개 탐험대 조 편성</h2>
+        <p style="font-size:13px;color:#555;margin:0 0 10px;">
+          엄청나고 엄격한 17차(?) 선별 과정을 거쳐 탄생한 최정예 팀입니다! 카드를 누르면 해당 조 갤러리로 이동합니다.
+        </p>
+        <div id="teamCards"></div>
+      </div>
+    </section>
+
+    <!-- 탭 3: 사진 인증 -->
+    <section id="tab-photos" class="tab-view">
+      <div class="card">
+        <h2>사진 업로드 (자동 용량 압축)</h2>
+        <label class="field">우리 조 선택</label>
+        <select id="uploadTeam">
+          <option value="1">1조 (파랑)</option>
+          <option value="2">2조 (노랑)</option>
+          <option value="3">3조 (빨강)</option>
+          <option value="4">4조 (초록)</option>
+        </select>
+        <label class="field">한 줄 메모 (선택)</label>
+        <input id="uploadMemo" type="text" placeholder="예: 수양관 2층 파란 의자 발견!" />
+        <label class="field">사진 선택</label>
+        <input id="uploadFile" type="file" accept="image/*" />
+        <button id="uploadBtn" class="primary">사진 올리기</button>
+      </div>
+
+      <div class="card">
+        <h2>실시간 갤러리</h2>
+        <div class="filters" id="galleryFilters">
+          <button class="ghost active" data-filter="all">전체</button>
+          <button class="ghost" data-filter="1">1조 파랑</button>
+          <button class="ghost" data-filter="2">2조 노랑</button>
+          <button class="ghost" data-filter="3">3조 빨강</button>
+          <button class="ghost" data-filter="4">4조 초록</button>
+        </div>
+        <div id="gallery" class="gallery"></div>
+      </div>
+    </section>
+
+    <!-- 탭 4: 안내 -->
+    <section id="tab-info" class="tab-view">
+      <div class="card">
+        <h2>탐험대 필수 미션</h2>
+        <div class="mission-box">
+          <strong>1. 우리 팀 컬러 찾기!</strong><br />
+          수양관 곳곳에서 팀 컬러(빨·노·초·파)를 찾아 <strong>사진 9장 이상</strong> 촬영 후 업로드!
+        </div>
+        <div class="mission-box" style="border-color:#FF6B6B;">
+          <strong>2. 마음 나누기!</strong><br />
+          팀별 배정 주제로 교제하고 카카오톡 방에 인증샷 올리기!
+        </div>
+      </div>
+      <div class="card">
+        <h2>미션 완수 필수 조건</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;">
+          <li>팀원 모두 적극 참여하기!</li>
+          <li>미션 빠짐없이 수행하기!</li>
+          <li>창의력과 팀워크 발휘하기!</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom">
+    <button class="active" data-tab="home">현황판</button>
+    <button data-tab="teams">조 편성</button>
+    <button data-tab="photos">사진 인증</button>
+    <button data-tab="info">안내</button>
+  </nav>
+
+  <div id="imgModal" class="modal">
+    <img id="modalImg" src="" alt="인증샷 크게 보기" />
+  </div>
+
+  <script type="module">
+    const TEAMS = [
+      { id: "1", name: "1조", colorName: "파랑", color: "#4D96FF", bg: "#EEF5FF", members: "이민형 · 최예은 · 이나윤" },
+      { id: "2", name: "2조", colorName: "노랑", color: "#E6B800", bg: "#FFF9DB", members: "김지훈 · 최현빈 · 염보미 · 강진주" },
+      { id: "3", name: "3조", colorName: "빨강", color: "#FF6B6B", bg: "#FFEFEF", members: "이지웅 · 이재진 · 임승민" },
+      { id: "4", name: "4조", colorName: "초록", color: "#4CAF50", bg: "#EEFAF0", members: "손지훈 · 김건 · 안예령 · 김주현" }
+    ];
+
+    // 실시간 공유를 켜려면 Firebase 콘솔(프로젝트 설정 → 웹 앱)에서 받은 값을 여기에 붙여넣으세요.
+    const firebaseConfig = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    let photos = JSON.parse(localStorage.getItem("rainbow_photos") || "[]");
+    let mission2 = JSON.parse(localStorage.getItem("rainbow_m2") || '{"1":false,"2":false,"3":false,"4":false}');
+    let currentFilter = "all";
+    let useFirebase = false;
+    let db = null;
+    let fs = null;
+
+    const badge = document.getElementById("syncBadge");
+
+    async function initFirebase() {
+      if (!firebaseConfig.apiKey || !firebaseConfig.projectId) return;
+      try {
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+        fs = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+        const app = initializeApp(firebaseConfig);
+        db = fs.getFirestore(app);
+        useFirebase = true;
+        badge.textContent = "실시간 공유 연결됨";
+        badge.classList.add("on");
+
+        fs.onSnapshot(fs.query(fs.collection(db, "rainbow_photos"), fs.orderBy("createdAt", "desc")), (snap) => {
+          photos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAll();
+        });
+        fs.onSnapshot(fs.doc(db, "rainbow_meta", "mission2"), (docSnap) => {
+          if (docSnap.exists()) {
+            mission2 = { "1": false, "2": false, "3": false, "4": false, ...docSnap.data() };
+            renderAll();
+          }
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem("rainbow_photos", JSON.stringify(photos));
+      localStorage.setItem("rainbow_m2", JSON.stringify(mission2));
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 720;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w >= h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelectorAll("nav.bottom button").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === name);
+      });
+    }
+
+    function renderAll() {
+      const counts = { "1": 0, "2": 0, "3": 0, "4": 0 };
+      photos.forEach(p => { if (counts[p.team] !== undefined) counts[p.team]++; });
+
+      const ranked = [...TEAMS].sort((a, b) => {
+        const sa = Math.min(counts[a.id], 9) + (mission2[a.id] ? 3 : 0);
+        const sb = Math.min(counts[b.id], 9) + (mission2[b.id] ? 3 : 0);
+        return sb - sa;
+      });
+
+      document.getElementById("leaderboard").innerHTML = ranked.map((t, i) => {
+        const c = counts[t.id];
+        const pct = Math.min(100, Math.round((c / 9) * 100));
+        return `
+          <div class="team-row" style="background:${t.bg}" data-go-team="${t.id}">
+            <div class="team-head">
+              <span>${i + 1}위 · ${t.name} (${t.colorName})</span>
+              <span class="pill">${c}/9장 ${mission2[t.id] ? "· M2완료" : ""}</span>
+            </div>
+            <div class="bar"><div style="width:${pct}%;background:${t.color};"></div></div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("mission2Checks").innerHTML = TEAMS.map(t => `
+        <label class="check-row">
+          <input type="checkbox" data-m2="${t.id}" ${mission2[t.id] ? "checked" : ""} />
+          <span><strong>${t.name} (${t.colorName})</strong> 마음 나누기 인증 완료</span>
+        </label>`).join("");
+
+      document.getElementById("teamCards").innerHTML = TEAMS.map(t => `
+        <div class="team-row" style="background:${t.bg}" data-go-team="${t.id}">
+          <div class="team-head">
+            <span>${t.name} · ${t.colorName}</span>
+            <span class="pill">사진 ${counts[t.id]}장</span>
+          </div>
+          <div class="members">${t.members}</div>
+        </div>`).join("");
+
+      const filtered = currentFilter === "all" ? photos : photos.filter(p => p.team === currentFilter);
+      const gal = document.getElementById("gallery");
+      if (filtered.length === 0) {
+        gal.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#777;font-size:13px;padding:18px 0;">아직 올라온 사진이 없습니다.</p>`;
+      } else {
+        gal.innerHTML = filtered.map(p => {
+          const t = TEAMS.find(x => x.id === p.team) || TEAMS[0];
+          return `
+            <div class="photo-item">
+              <img src="${p.dataUrl}" alt="${t.name} 사진" data-view="${p.dataUrl}" />
+              <div class="photo-meta">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                  <strong style="color:${t.color}">${t.name}</strong> ${p.memo || ""}
+                </span>
+                <button class="del-btn" data-del="${p.id}">삭제</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      document.querySelectorAll("[data-go-team]").forEach(el => {
+        el.onclick = () => {
+          currentFilter = el.dataset.goTeam;
+          document.querySelectorAll("#galleryFilters button").forEach(b => {
+            b.classList.toggle("active", b.dataset.filter === currentFilter);
+          });
+          switchTab("photos");
+          renderAll();
+        };
+      });
+      document.querySelectorAll("[data-m2]").forEach(chk => {
+        chk.onchange = async () => {
+          const tid = chk.dataset.m2;
+          mission2[tid] = chk.checked;
+          if (useFirebase) {
+            await fs.setDoc(fs.doc(db, "rainbow_meta", "mission2"), mission2);
+          } else {
+            saveLocal();
+            renderAll();
+          }
+        };
+      });
+      document.querySelectorAll("[data-view]").forEach(img => {
+        img.onclick = () => {
+          document.getElementById("modalImg").src = img.dataset.view;
+          document.getElementById("imgModal").classList.add("open");
+        };
+      });
+      document.querySelectorAll("[data-del]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!confirm("이 사진을 삭제할까요?")) return;
+          const id = btn.dataset.del;
+          if (useFirebase) {
+            await fs.deleteDoc(fs.doc(db, "rainbow_photos", id));
+          } else {
+            photos = photos.filter(p => p.id !== id);
+            saveLocal();
+            renderAll();
+          }
+        };
+      });
+    }
+
+    document.querySelectorAll("nav.bottom button").forEach(b => {
+      b.onclick = () => switchTab(b.dataset.tab);
+    });
+    document.querySelectorAll("#galleryFilters button").forEach(b => {
+      b.onclick = () => {
+        currentFilter = b.dataset.filter;
+        document.querySelectorAll("#galleryFilters button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderAll();
+      };
+    });
+    document.getElementById("imgModal").onclick = () => {
+      document.getElementById("imgModal").classList.remove("open");
+    };
+    document.getElementById("uploadBtn").onclick = async () => {
+      const fileInput = document.getElementById("uploadFile");
+      const file = fileInput.files[0];
+      if (!file) { alert("사진을 먼저 선택해 주세요."); return; }
+      const btn = document.getElementById("uploadBtn");
+      btn.disabled = true; btn.textContent = "올리는 중...";
+      try {
+        const dataUrl = await compressImage(file);
+        const item = {
+          team: document.getElementById("uploadTeam").value,
+          memo: document.getElementById("uploadMemo").value.trim(),
+          dataUrl,
+          createdAt: Date.now()
+        };
+        if (useFirebase) {
+          await fs.addDoc(fs.collection(db, "rainbow_photos"), item);
+        } else {
+          photos.unshift({ id: String(Date.now()), ...item });
+          saveLocal();
+          renderAll();
+        }
+        fileInput.value = "";
+        document.getElementById("uploadMemo").value = "";
+      } catch (e) {
+        alert("사진 업로드 중 문제가 생겼습니다.");
+      } finally {
+        btn.disabled = false; btn.textContent = "사진 올리기";
+      }
+    };
+
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
